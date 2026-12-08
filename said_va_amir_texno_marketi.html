@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Said va Amirning Texno Marketi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0b0f19;color:#f1f5f9}
+header{background:#0f172a;border-bottom:1px solid #1e293b;padding:14px 24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.logo{font-size:20px;font-weight:800;color:#38bdf8}
+.search-box{flex:1;max-width:280px;min-width:170px}
+.search-box input{width:100%;padding:9px 12px;background:#1e293b;border:1px solid #334155;color:#fff;border-radius:8px;outline:none}
+.acc-bar{display:flex;gap:8px;flex-wrap:wrap}
+.acc-btn{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:8px 12px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:bold}
+.acc-btn.ok{background:#064e3b;border-color:#10b981;color:#6ee7b7}
+.cart-btn{background:#ea580c;color:#fff;padding:9px 15px;border-radius:8px;font-size:15px;font-weight:bold}
+.hero{max-width:1200px;margin:18px auto 0;padding:0 20px}
+.banner{background:linear-gradient(135deg,#1e1b4b,#311042);border:1px solid #334155;border-radius:14px;padding:18px 24px}
+.banner h2{font-size:20px;margin-bottom:4px}
+.banner p{color:#94a3b8;font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tab{background:#1e293b;color:#94a3b8;border:1px solid #334155;padding:7px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:bold}
+.tab.active,.tab:hover{background:#38bdf8;color:#0f172a;border-color:#38bdf8}
+.container{max-width:1200px;margin:18px auto;padding:0 20px;display:grid;grid-template-columns:2.2fr 1fr;gap:20px}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.card{background:#131b2e;border:1px solid #1e293b;border-radius:14px;padding:14px;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
+.card:hover{border-color:#38bdf8}
+.media-box{height:120px;display:flex;align-items:center;justify-content:center;font-size:54px;margin-bottom:10px;background:#0b0f19;border-radius:10px;overflow:hidden}
+.media-box img{width:100%;height:100%;object-fit:contain}
+.card h3{font-size:16px;margin-bottom:6px}
+.specs{font-size:11px;color:#94a3b8;text-align:left;background:#0b0f19;padding:7px;border-radius:6px;margin-bottom:10px;line-height:1.4}
+.price{color:#34d399;font-weight:bold;font-size:15px;margin-bottom:10px}
+.card button{background:#2563eb;color:#fff;border:none;padding:9px;border-radius:8px;width:100%;cursor:pointer;font-weight:bold}
+.card button:hover{background:#1d4ed8}
+.cart-section{background:#131b2e;border:1px solid #1e293b;border-radius:14px;padding:18px;height:fit-content;position:sticky;top:80px}
+.cart-section h2{margin-bottom:12px;border-bottom:1px solid #1e293b;padding-bottom:8px;font-size:17px;color:#38bdf8}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #1e293b}
+.cart-controls button{background:#1e293b;color:#fff;border:1px solid #334155;width:25px;height:25px;border-radius:5px;cursor:pointer;font-weight:bold}
+.cart-controls span{margin:0 7px;font-weight:bold}
+.total{margin-top:15px;font-size:17px;font-weight:bold;display:flex;justify-content:space-between}
+.order-btn{background:#10b981;color:#fff;border:none;padding:11px;width:100%;border-radius:8px;font-size:15px;font-weight:bold;margin-top:14px;cursor:pointer}
+.promo-box{margin-top:14px;padding-top:12px;border-top:1px solid #1e293b;display:flex;gap:6px}
+.promo-box input{flex:1;padding:8px 10px;background:#0b0f19;border:1px solid #334155;color:#fff;border-radius:8px;font-size:13px;outline:none}
+.promo-box button{background:#7c3aed;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:bold;cursor:pointer}
+.promo-msg{font-size:12px;margin-top:6px;font-weight:bold}
+@media(max-width:800px){.container{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">⚡ Said va Amirning Texno Marketi</div>
+  <div class="search-box"><input type="text" id="search" placeholder="🔍 Qidirish..." oninput="render()"></div>
+  <div class="acc-bar">
+    <button class="acc-btn" id="st-btn" onclick="linkAcc('steam')">🎮 Steam: Ulanmagan</button>
+    <button class="acc-btn" id="rb-btn" onclick="linkAcc('roblox')">🟥 Roblox: Ulanmagan</button>
+  </div>
+  <div class="cart-btn">🛒 <span id="cart-count">0</span> ta</div>
+</header>
+<div class="hero">
+  <div class="banner">
+    <h2>Eng zo'r gadjetlar, o'yinlar va obunalar bitta joyda!</h2>
+    <p>Tezkor yetkazib berish • Steam va Roblox hisoblarini avtomatik to'ldirish</p>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="setCat('all',this)">🔥 Barchasi</button>
+    <button class="tab" onclick="setCat('tech',this)">💻 Texnika</button>
+    <button class="tab" onclick="setCat('game',this)">🎮 O'yinlar</button>
+    <button class="tab" onclick="setCat('sub',this)">🎬 Obunalar</button>
+  </div>
+</div>
+<div class="container">
+  <div class="products" id="product-list"></div>
+  <div class="cart-section">
+    <h2>🛍️ Savatchangiz</h2>
+    <div id="cart-items"><p style="color:#64748b">Savatcha bo'sh...</p></div>
+    <div class="total"><span>Jami:</span><span id="total-price">0 so'm</span></div>
+    <button class="order-btn" onclick="checkout()">Buyurtma berish</button>
+    <div class="promo-box">
+      <input type="text" id="promo-in" placeholder="🎟️ Promokod kiriting...">
+      <button onclick="applyPromo()">Qo'llash</button>
+    </div>
+    <div class="promo-msg" id="promo-msg"></div>
+  </div>
+</div>
+<script>
+const products=[
+{id:1,cat:"tech",name:"Smartfon",price:3500000,img:"smartfon.jpg",e:"📱"},
+{id:2,cat:"tech",name:"Noutbuk",price:8200000,img:"noutbuk.jpg",e:"💻"},
+{id:3,cat:"tech",name:"Quloqchin",price:450000,img:"quloqchin.jpg",e:"🎧"},
+{id:4,cat:"tech",name:"Aqlli soat",price:1100000,img:"soat.jpg",e:"⌚"},
+{id:5,cat:"tech",name:"O'yin pulti",price:650000,img:"pult.jpg",e:"🎮"},
+{id:6,cat:"tech",name:"Klaviatura",price:320000,img:"klaviatura.jpg",e:"⌨️"},
+{id:7,cat:"tech",name:"iPhone 18 Pro Max",price:22000000,img:"iphone18.jpg",e:"📱"},
+{id:8,cat:"tech",name:"Quyosh ko'zoynagi",price:250000,img:"ochki.jpg",e:"🕶️"},
+{id:9,cat:"sub",name:"Telegram Premium (1 yil)",price:408000,img:"tg.jpg",e:"✈️"},
+{id:10,cat:"tech",name:"Videokarta RTX 5060 8GB",price:6500000,img:"rtx5060.jpg",e:"🎛️"},
+{id:11,cat:"game",name:"GTA VI (100$)",price:1210000,img:"gta6.jpg",e:"🌴"},
+{id:12,cat:"game",name:"GTA 5 (PS5 / PC)",price:599000,img:"gta5.jpg",e:"💵"},
+{id:13,cat:"tech",name:"PlayStation 5 (PS5 Slim)",price:8000000,img:"ps5.jpg",e:"🎮"},
+{id:14,cat:"tech",name:"Ultra Zborka PC (RTX 5090)",price:115000000,img:"pc5090.jpg",e:"🖥️",d:"• GPU: RTX 5090 (32GB)<br>• CPU: Ryzen 9 9950X3D<br>• RAM: 64GB DDR5 | SSD 5.0<br>• SJO 360mm | PSU 1200W+"},
+{id:15,cat:"game",name:"EA Sports FC 27 (PS5/PC)",price:828000,img:"fc27.jpg",e:"⚽",d:"• Futbol simulyatori<br>• Platforma: PS5 / PC"},
+{id:16,cat:"sub",name:"Kinopoisk: Plus (1 oy)",price:15999,img:"kp1.jpg",e:"🎬",d:"• 1 kishi uchun"},
+{id:17,cat:"sub",name:"Kinopoisk: Multi (1 oy)",price:29999,img:"kp2.jpg",e:"🎬",d:"• 4 kishigacha (1 oy)"},
+{id:18,cat:"sub",name:"Kinopoisk: Multi (1 yil)",price:299990,img:"kp3.jpg",e:"🎬",d:"• 4 kishigacha (1 yil)"},
+{id:19,cat:"sub",name:"Kinopoisk + Amediateka",price:59999,img:"kp4.jpg",e:"🍿",d:"• HBO, Paramount+, Setanta"},
+{id:20,cat:"game",name:"Roblox: 600 Robux",price:92000,img:"robux.jpg",e:"🟥",req:"roblox",d:"• Roblox akkauntga tushadi"},
+{id:21,cat:"game",name:"Steam balans ($10)",price:127000,img:"steam.jpg",e:"🎮",req:"steam",d:"• Steam hisobini $10 to'ldirish"}
+];
+const promos={eletopfan:50,amirsaid:70,speakingustoz:100};
+let cart={},accs={steam:"",roblox:""},curCat="all",disc=0;
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" so'm";}
+function setCat(c,el){curCat=c;document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));el.classList.add("active");render();}
+function linkAcc(type){
+  const name=prompt((type==="steam"?"Steam":"Roblox")+" akkaunt ismini kiriting:");
+  if(name&&name.trim()){
+    accs[type]=name.trim();
+    const btn=document.getElementById(type==="steam"?"st-btn":"rb-btn");
+    btn.innerText=(type==="steam"?"🎮 Steam: ":"🟥 Roblox: ")+accs[type];
+    btn.classList.add("ok");upd();return true;
+  }
+  return false;
+}
+function applyPromo(){
+  const code=document.getElementById("promo-in").value.trim().toLowerCase();
+  const msg=document.getElementById("promo-msg");
+  if(promos[code]!==undefined){
+    disc=promos[code];
+    msg.style.color="#34d399";
+    msg.innerText="✅ Promokod faollashdi: -"+disc+"% chegirma!";
+  }else{
+    disc=0;
+    msg.style.color="#f87171";
+    msg.innerText="❌ Bunday promokod mavjud emas!";
+  }
+  upd();
+}
+function render(){
+  const q=document.getElementById("search").value.toLowerCase();let h="";
+  for(let p of products){
+    if(curCat!=="all"&&p.cat!==curCat)continue;
+    if(!p.name.toLowerCase().includes(q)&&!(p.d&&p.d.toLowerCase().includes(q)))continue;
+    h+=`<div class="card"><div><div class="media-box"><img src="${p.img}" onerror="this.outerHTML='${p.e}'"></div><h3>${p.name}</h3>${p.d?`<div class="specs">${p.d}</div>`:""}</div><div><div class="price">${fmt(p.price)}</div><button onclick="add(${p.id})">Savatchaga qo'shish</button></div></div>`;
+  }
+  document.getElementById("product-list").innerHTML=h||'<p style="color:#64748b">Topilmadi...</p>';
+}
+function add(id){
+  const p=products.find(x=>x.id==id);
+  if(p.req==="steam"&&!accs.steam){alert("Steamda akkauntni ulamadingiz! Avval Steam akkaunt ismini kiriting.");if(!linkAcc("steam"))return;}
+  if(p.req==="roblox"&&!accs.roblox){alert("Robloxda akkauntni ulamadingiz! Avval Roblox akkaunt ismini kiriting.");if(!linkAcc("roblox"))return;}
+  cart[id]=(cart[id]||0)+1;upd();
+}
+function chg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];upd();}
+function upd(){
+  let c=0,t=0,h="";
+  for(let id in cart){
+    let p=products.find(x=>x.id==id),q=cart[id];c+=q;t+=p.price*q;
+    let note=p.req?`<br><span style="color:#38bdf8;font-size:12px">Akkaunt: ${accs[p.req]}</span>`:"";
+    h+=`<div class="cart-item"><div><strong>${p.name}</strong>${note}<br><small style="color:#94a3b8">${fmt(p.price*q)}</small></div><div class="cart-controls"><button onclick="chg(${id},-1)">-</button><span>${q}</span><button onclick="chg(${id},1)">+</button></div></div>`;
+  }
+  let finalPrice=t*(1-disc/100);
+  document.getElementById("cart-items").innerHTML=h||'<p style="color:#64748b">Savatcha bo\'sh...</p>';
+  document.getElementById("cart-count").innerText=c;
+  document.getElementById("total-price").innerText=disc>0?`${fmt(finalPrice)} (-${disc}%)`:fmt(t);
+}
+function checkout(){
+  if(!Object.keys(cart).length)return alert("Avval savatchaga mahsulot qo'shing!");
+  alert("Buyurtmangiz qabul qilindi! Said va Amirning Texno Marketidan xarid qilganingiz uchun rahmat!");
+  cart={};disc=0;document.getElementById("promo-in").value="";document.getElementById("promo-msg").innerText="";upd();
+}
+render();
+</script>
+</body>
+</html>
